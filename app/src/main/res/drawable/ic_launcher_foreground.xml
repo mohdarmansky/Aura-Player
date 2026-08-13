@@ -5,32 +5,36 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    
-    <!-- Outer Glowing Aura Ring -->
     <path
-        android:pathData="M 54 22 A 32 32 0 1 0 54 86 A 32 32 0 1 0 54 22 Z"
-        android:strokeWidth="3.5"
-        android:strokeColor="#7C4DFF"
-        android:fillColor="#00000000" />
-        
-    <path
-        android:pathData="M 54 16 A 38 38 0 1 0 54 92 A 38 38 0 1 0 54 16 Z"
-        android:strokeWidth="1.5"
-        android:strokeColor="#3300E5FF"
-        android:fillColor="#00000000" />
-
-    <!-- Musical Note Icon -->
-    <path
-        android:pathData="M 64 34 L 46 38 L 46 64 C 44.2 62.8 41.8 62 39 62 C 32.4 62 27 66.5 27 72 C 27 77.5 32.4 82 39 82 C 45.6 82 51 77.5 51 72 L 51 46 L 64 43 L 64 60 C 62.2 58.8 59.8 58 57 58 C 50.4 58 45 62.5 45 68 C 45 73.5 50.4 78 57 78 C 63.6 78 69 73.5 69 68 L 69 34 Z">
-        <aapt:attr name="android:fillColor">
+        android:pathData="M 54 24 L 32 82 M 54 24 L 76 82 M 41 62 L 67 62"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
             <gradient
-                android:startX="27"
-                android:startY="34"
-                android:endX="69"
-                android:endY="82"
+                android:startX="32"
+                android:startY="82"
+                android:endX="76"
+                android:endY="24"
                 android:type="linear">
-                <item android:color="#00E5FF" android:offset="0.0" />
-                <item android:color="#A033FF" android:offset="1.0" />
+                <item android:color="#7C4DFF" android:offset="0.0" />
+                <item android:color="#00E5FF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M 16 58 C 36 28, 72 88, 92 48"
+        android:strokeWidth="6"
+        android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="16"
+                android:startY="58"
+                android:endX="92"
+                android:endY="48"
+                android:type="linear">
+                <item android:color="#7C4DFF" android:offset="0.0" />
+                <item android:color="#00E5FF" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>

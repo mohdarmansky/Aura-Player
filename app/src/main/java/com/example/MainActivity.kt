@@ -1,3 +1,5 @@
+@file:Suppress("OPT_IN_IS_NOT_ENABLED")
+@file:OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.animation.ExperimentalAnimationApi::class)
 package com.example
 
 import android.os.Bundle
@@ -43,6 +45,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -76,9 +81,14 @@ class MainActivity : ComponentActivity() {
         setContent {
             val viewModel: MusicViewModel = viewModel()
             val userSettings by viewModel.userSettings.collectAsStateWithLifecycle()
+            var showSplash by remember { mutableStateOf(true) }
 
             AuraPlayerTheme(themeOption = userSettings.themeOption) {
-                AuraPlayerApp(viewModel = viewModel)
+                if (showSplash) {
+                    com.example.ui.screens.SplashScreen(onSplashFinished = { showSplash = false })
+                } else {
+                    AuraPlayerApp(viewModel = viewModel)
+                }
             }
         }
     }
@@ -186,6 +196,7 @@ fun AuraPlayerApp(viewModel: MusicViewModel) {
     ) {
         ModalNavigationDrawer(
             drawerState = drawerState,
+            gesturesEnabled = activeTab == "for_you",
             drawerContent = {
                 SettingsDrawerContent(
                     activeTab = activeTab,
