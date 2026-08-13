@@ -1,0 +1,6 @@
+{
+  "name": "Aura Player",
+  "description": "A premium, feature-rich music player with equalizer, lyrics, custom themes, and playlist management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
